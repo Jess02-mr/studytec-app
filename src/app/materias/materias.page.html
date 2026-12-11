@@ -1,0 +1,151 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Mis materias</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="materias-container">
+
+    <div class="welcome-card">
+      <ion-icon name="book-outline"></ion-icon>
+      <h1>Mis materias</h1>
+      <p>Organiza tus asignaturas y profesores en un solo lugar.</p>
+    </div>
+
+    <div class="formulario-card">
+
+      <h2>{{ editandoId ? 'Editar materia' : 'Agregar materia' }}</h2>
+
+      <ion-item>
+        <ion-input
+          label="Nombre de la materia"
+          labelPlacement="stacked"
+          placeholder="Ej. Programación Web"
+          [(ngModel)]="nombreMateria">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Nombre del profesor"
+          labelPlacement="stacked"
+          placeholder="Ej. Profesor Juan"
+          [(ngModel)]="profesor">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Grupo"
+          labelPlacement="stacked"
+          placeholder="Ej. 8E"
+          [(ngModel)]="grupo">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Semestre"
+          labelPlacement="stacked"
+          type="number"
+          placeholder="Ej. 8"
+          [(ngModel)]="semestre">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+        *ngIf="!editandoId"
+        expand="block"
+        shape="round"
+        (click)="agregarMateria()">
+
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Agregar materia
+      </ion-button>
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        shape="round"
+        color="success"
+        (click)="guardarEdicion()">
+
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar cambios
+      </ion-button>
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        fill="outline"
+        shape="round"
+        color="medium"
+        (click)="cancelarEdicion()">
+
+        <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+
+    </div>
+
+    <h2 class="titulo-lista">Mis asignaturas</h2>
+
+    <ion-card *ngFor="let materia of materias" class="materia-card">
+
+      <ion-card-content>
+
+        <div class="materia-info">
+          <ion-icon name="book-outline"></ion-icon>
+
+          <div>
+            <h3>{{ materia.nombre }}</h3>
+            <p>Profesor: {{ materia.profesor || 'No especificado' }}</p>
+            <p>Grupo: {{ materia.grupo || 'No especificado' }}</p>
+            <p>Semestre: {{ materia.semestre || 'No especificado' }}</p>
+          </div>
+        </div>
+
+        <div class="acciones">
+
+          <ion-button
+            fill="clear"
+            color="primary"
+            (click)="iniciarEdicion(materia)">
+
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+
+          <ion-button
+            fill="clear"
+            color="danger"
+            (click)="eliminarMateria(materia.id)">
+
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="materias.length === 0" class="mensaje-vacio">
+      <ion-icon name="book-outline"></ion-icon>
+      <p>Aún no tienes materias registradas.</p>
+    </div>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      shape="round"
+      routerLink="/dashboard">
+
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Volver al inicio
+    </ion-button>
+
+  </div>
+
+</ion-content>

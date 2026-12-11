@@ -1,0 +1,157 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Calendario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="calendario-container">
+
+    <div class="welcome-card">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <h1>Mi calendario</h1>
+      <p>Organiza tus fechas importantes y actividades académicas.</p>
+    </div>
+
+    <div class="formulario-card">
+
+      <h2>{{ editandoId ? 'Editar actividad' : 'Agregar actividad' }}</h2>
+
+      <ion-item>
+        <ion-input
+          label="Nombre de la actividad"
+          labelPlacement="stacked"
+          placeholder="Ej. Entrega de proyecto"
+          [(ngModel)]="titulo">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Fecha de la actividad"
+          labelPlacement="stacked"
+          [min]="minFecha"
+          [max]="maxFecha"
+          type="date"
+          [(ngModel)]="fecha">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Descripción"
+          labelPlacement="stacked"
+          placeholder="Detalles de la actividad"
+          [(ngModel)]="descripcion">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+  *ngIf="!editandoId"
+  expand="block"
+  shape="round"
+  [disabled]="guardandoEvento || bloquearDobleEnvio"
+  (click)="agregarEvento()">
+
+  <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+
+  {{ guardandoEvento ? 'Guardando...' : 'Agregar al calendario' }}
+
+</ion-button>
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        shape="round"
+        color="success"
+        (click)="guardarEdicion()">
+
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar cambios
+
+      </ion-button>
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        fill="outline"
+        shape="round"
+        color="medium"
+        (click)="cancelarEdicion()">
+
+        <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+        Cancelar
+
+      </ion-button>
+
+    </div>
+
+    <h2 class="titulo-lista">Fechas importantes</h2>
+
+    <div *ngIf="eventos.length === 0" class="mensaje-vacio">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <p>Aún no tienes actividades programadas.</p>
+    </div>
+
+    <ion-card
+      *ngFor="let evento of eventos; let i = index"
+      class="evento-card">
+
+      <ion-card-content>
+
+        <div class="evento-info">
+
+          <ion-icon name="calendar-outline"></ion-icon>
+
+          <div>
+            <h3>{{ evento.titulo }}</h3>
+            <p>{{ evento.fecha }}</p>
+            <p>{{ evento.descripcion || 'Sin descripción' }}</p>
+          </div>
+
+        </div>
+
+        <div class="acciones">
+
+          <ion-button
+            fill="outline"
+            size="small"
+            color="primary"
+            (click)="iniciarEdicion(evento)">
+
+            <ion-icon name="create-outline"></ion-icon>
+            Editar
+
+          </ion-button>
+
+          <ion-button
+            fill="clear"
+            color="danger"
+            (click)="eliminarEvento(i)">
+
+            <ion-icon name="trash-outline"></ion-icon>
+
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      shape="round"
+      routerLink="/dashboard">
+
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Volver al inicio
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

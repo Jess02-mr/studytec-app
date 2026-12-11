@@ -1,0 +1,147 @@
+ion-toolbar {
+  --background: #f4efff;
+  --color: #56358c;
+}
+
+ion-content {
+  --background: #faf8ff;
+}
+
+.avisos-container {
+  padding: 22px 18px;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, #7952b3, #a78bdb);
+  padding: 24px 20px;
+  border-radius: 20px;
+  color: white;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 15px rgba(121, 82, 179, 0.2);
+}
+
+.welcome-card ion-icon {
+  font-size: 35px;
+}
+
+.welcome-card h1 {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.welcome-card p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.formulario-card {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(75, 49, 111, 0.08);
+  margin-bottom: 25px;
+}
+
+.formulario-card h2,
+.titulo-lista {
+  color: #49316f;
+  font-size: 19px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+ion-item {
+  --background: #faf8ff;
+  --border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.formulario-card ion-button {
+  --background: #7952b3;
+  margin-top: 18px;
+  height: 45px;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  color: #897f96;
+  padding: 25px 10px;
+}
+
+.mensaje-vacio ion-icon {
+  font-size: 42px;
+  color: #a78bdb;
+}
+
+.aviso-card {
+  margin: 12px 0;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(75, 49, 111, 0.08);
+}
+
+.aviso-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.aviso-info > ion-icon {
+  font-size: 30px;
+  color: #7952b3;
+  margin-top: 5px;
+}
+
+.aviso-info h3 {
+  color: #49316f;
+  font-weight: bold;
+  margin: 0 0 5px;
+}
+
+.aviso-info p {
+  color: #897f96;
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.aviso-info h3.completado {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.estado-aviso {
+  font-weight: bold;
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.acciones ion-button {
+  --color: #7952b3;
+}
+
+.avisos-container > ion-button {
+  margin-top: 25px;
+  --color: #7952b3;
+  --border-color: #7952b3;
+}
+.formulario-card ion-item {
+  --background: #f1eafa;
+  --color: #35234f;
+}
+
+.formulario-card ion-input,
+.formulario-card ion-textarea,
+.formulario-card ion-select,
+.formulario-card ion-datetime {
+  --color: #35234f;
+  --placeholder-color: #76658b;
+  --placeholder-opacity: 1;
+}
+
+.formulario-card ion-label {
+  color: #49316f;
+}

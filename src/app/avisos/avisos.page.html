@@ -1,0 +1,177 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Avisos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="avisos-container">
+
+    <div class="welcome-card">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <h1>Mis avisos</h1>
+      <p>Mantente al día con tus recordatorios y actividades académicas.</p>
+    </div>
+
+    <div class="formulario-card">
+
+      <h2>{{ editandoId ? 'Editar aviso' : 'Crear recordatorio' }}</h2>
+
+      <ion-item>
+        <ion-input
+          label="Título del aviso"
+          labelPlacement="stacked"
+          placeholder="Ej. Estudiar para el examen"
+          [(ngModel)]="titulo">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Descripción"
+          labelPlacement="stacked"
+          placeholder="Detalles del recordatorio"
+          [(ngModel)]="descripcion">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          type="date"
+          label="Fecha del recordatorio"
+          labelPlacement="stacked"
+          [min]="minFecha"
+          [max]="maxFecha"
+          [(ngModel)]="fecha">
+        </ion-input>
+      </ion-item>
+
+       <ion-button
+  *ngIf="!editandoId"
+  expand="block"
+  shape="round"
+  [disabled]="guardandoAviso || bloquearDobleEnvio"
+  (click)="agregarAviso()">
+
+  <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+
+  {{ guardandoAviso ? 'Guardando...' : 'Crear aviso' }}
+
+</ion-button>
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        shape="round"
+        color="success"
+        (click)="guardarEdicion()">
+
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar cambios
+
+      </ion-button>
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        fill="outline"
+        shape="round"
+        color="medium"
+        (click)="cancelarEdicion()">
+
+        <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+        Cancelar
+
+      </ion-button>
+
+    </div>
+
+    <h2 class="titulo-lista">Mis recordatorios</h2>
+
+    <div *ngIf="avisos.length === 0" class="mensaje-vacio">
+      <ion-icon name="notifications-outline"></ion-icon>
+      <p>Aún no tienes avisos registrados.</p>
+    </div>
+
+    <ion-card
+      *ngFor="let aviso of avisos; let i = index"
+      class="aviso-card">
+
+      <ion-card-content>
+
+        <div class="aviso-info">
+
+          <ion-icon name="notifications-outline"></ion-icon>
+
+          <div>
+            <h3 [class.completado]="aviso.completado">
+              {{ aviso.titulo }}
+            </h3>
+
+            <p>{{ aviso.descripcion || 'Sin descripción' }}</p>
+
+            <p class="fecha-aviso">
+              Fecha: {{ aviso.fecha }}
+            </p>
+
+            <p class="estado-aviso">
+              {{ aviso.completado ? 'Aviso atendido' : 'Pendiente' }}
+            </p>
+          </div>
+
+        </div>
+
+        <div class="acciones">
+
+          <ion-button
+            size="small"
+            fill="outline"
+            (click)="completarAviso(i)">
+
+            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+            {{ aviso.completado ? 'Reabrir' : 'Atendido' }}
+
+          </ion-button>
+
+          <ion-button
+            size="small"
+            fill="outline"
+            color="primary"
+            (click)="iniciarEdicion(aviso)">
+
+            <ion-icon name="create-outline"></ion-icon>
+            Editar
+
+          </ion-button>
+
+          <ion-button
+            fill="clear"
+            color="danger"
+            (click)="eliminarAviso(i)">
+
+            <ion-icon name="trash-outline"></ion-icon>
+
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      shape="round"
+      routerLink="/dashboard">
+
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Volver al inicio
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

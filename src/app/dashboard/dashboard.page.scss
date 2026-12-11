@@ -1,0 +1,105 @@
+
+ion-toolbar {
+  --background: #f4efff;
+  --color: #56358c;
+}
+
+.header-icon {
+  font-size: 25px;
+  margin-right: 18px;
+  color: #7952b3;
+}
+
+ion-content {
+  --background: #faf8ff;
+}
+
+.dashboard-container {
+  padding: 22px 18px;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, #7952b3, #a78bdb);
+  padding: 25px 20px;
+  border-radius: 20px;
+  color: white;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px rgba(121, 82, 179, 0.2);
+}
+
+.welcome-card h1 {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 0 0 10px;
+}
+
+.welcome-card p {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+h2 {
+  color: #49316f;
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.section-description {
+  color: #81758f;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.menu-card {
+  margin: 0;
+  border-radius: 17px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(75, 49, 111, 0.08);
+}
+
+.menu-card ion-card-content {
+  padding: 20px 10px;
+}
+
+.menu-icon {
+  font-size: 35px;
+  color: #8b65c5;
+  margin-bottom: 10px;
+}
+
+.menu-card h3 {
+  color: #49316f;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.menu-card p {
+  color: #897f96;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.footer-message {
+  text-align: center;
+  color: #9877c1;
+  font-size: 13px;
+  margin-top: 30px;
+}
+.logout-button {
+  margin: 25px 10px 15px;
+  --background: #a78bdb;
+  --background-hover: #68439f;
+  --color: #ffffff;
+  font-weight: bold;
+  height: 48px;
+}

@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Crear cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="register-content">
+
+  <div class="register-container">
+
+    <div class="logo">
+      <ion-icon name="school-outline"></ion-icon>
+    </div>
+
+    <h1>Únete a StudyTEC</h1>
+    <p>Crea tu cuenta y organiza tus estudios.</p>
+
+    <ion-item>
+      <ion-label position="floating">Nombre completo</ion-label>
+      <ion-input
+        type="text"
+        [(ngModel)]="nombre">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Correo electrónico</ion-label>
+      <ion-input
+        type="email"
+        [(ngModel)]="email">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Contraseña</ion-label>
+      <ion-input
+        type="password"
+        [(ngModel)]="password">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Confirmar contraseña</ion-label>
+      <ion-input
+        type="password"
+        [(ngModel)]="password_confirmation">
+      </ion-input>
+    </ion-item>
+
+    <p class="mensaje" *ngIf="mensaje">
+      {{ mensaje }}
+    </p>
+
+    <ion-button expand="block" (click)="registrar()">
+      Registrarse
+    </ion-button>
+
+    <p class="login-link">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+
+  </div>
+
+</ion-content>

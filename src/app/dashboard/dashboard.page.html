@@ -1,0 +1,71 @@
+
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>StudyTEC</ion-title>
+    <ion-icon name="school-outline" slot="end" class="header-icon"></ion-icon>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="dashboard-container">
+
+    <div class="welcome-card">
+      <h1>¡Hola, estudiante!</h1>
+      <p>Organiza tus actividades y alcanza tus metas.</p>
+    </div>
+
+    <h2>Mi espacio académico</h2>
+    <p class="section-description">¿Qué deseas consultar hoy?</p>
+
+    <div class="cards-container">
+
+      <ion-card class="menu-card" [routerLink]="['/materias']">
+        <ion-card-content>
+          <ion-icon name="book-outline" class="menu-icon"></ion-icon>
+          <h3>Mis materias</h3>
+          <p>Organiza tus asignaturas.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="menu-card" [routerLink]="['/tareas']">
+        <ion-card-content>
+         <ion-icon name="clipboard-outline" class="menu-icon"></ion-icon>
+          <h3>Mis tareas</h3>
+         <p>Consulta tus actividades.</p>
+      </ion-card-content>
+    </ion-card>
+
+      <ion-card class="menu-card" [routerLink]="['/calendario']">
+  <ion-card-content>
+    <ion-icon name="calendar-outline" class="menu-icon"></ion-icon>
+    <h3>Calendario</h3>
+    <p>Revisa tus fechas importantes.</p>
+  </ion-card-content>
+</ion-card>
+
+      <ion-card class="menu-card" [routerLink]="['/avisos']">
+  <ion-card-content>
+    <ion-icon name="notifications-outline" class="menu-icon"></ion-icon>
+    <h3>Avisos</h3>
+    <p>Mantente al día.</p>
+  </ion-card-content>
+</ion-card>
+
+    </div>
+
+   <div class="footer-message">
+  <p>Cada pequeño esfuerzo cuenta.</p>
+</div>
+
+<ion-button
+  expand="block"
+  shape="round"
+  color="danger"
+  class="logout-button"
+  (click)="cerrarSesion()">
+
+  <ion-icon name="log-out-outline" slot="start"></ion-icon>
+  Cerrar sesión
+
+</ion-button>

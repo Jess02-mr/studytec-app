@@ -1,0 +1,187 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-title>Mis tareas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="tareas-container">
+
+    <div class="welcome-card">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <h1>Mis tareas</h1>
+      <p>Organiza tus actividades y cumple con tus entregas.</p>
+    </div>
+
+    <div class="formulario-card">
+
+      <h2>{{ editandoId ? 'Editar tarea' : 'Agregar nueva tarea' }}</h2>
+
+      <ion-item>
+        <ion-select
+          label="Materia"
+          labelPlacement="stacked"
+          placeholder="Selecciona una materia"
+          [(ngModel)]="materiaId">
+
+          <ion-select-option
+            *ngFor="let materia of materias"
+            [value]="materia.id">
+            {{ materia.nombre }}
+          </ion-select-option>
+
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+  <ion-input
+    label="Título de la tarea"
+    labelPlacement="stacked"
+    placeholder="Ej. Proyecto de programación"
+    [value]="titulo"
+    (ionInput)="titulo = $event.detail.value ?? ''">
+  </ion-input>
+</ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Descripción"
+          labelPlacement="stacked"
+          placeholder="Detalles de la actividad"
+          [(ngModel)]="descripcion">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          type="date"
+          label="Fecha de entrega"
+          labelPlacement="stacked"
+          [min]="minFecha"
+          [max]="maxFecha"
+          [(ngModel)]="fechaEntrega">
+        </ion-input>
+      </ion-item>
+
+     
+<ion-button
+  *ngIf="!editandoId"
+  expand="block"
+  shape="round"
+  [disabled]="guardandoTarea || bloquearDobleEnvio"
+  (click)="agregarTarea()">
+
+  <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+
+  {{ guardandoTarea ? 'Guardando...' : 'Agregar tarea' }}
+
+</ion-button>
+
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        shape="round"
+        color="success"
+        (click)="guardarEdicion()">
+
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar cambios
+      </ion-button>
+
+      <ion-button
+        *ngIf="editandoId"
+        expand="block"
+        fill="outline"
+        shape="round"
+        color="medium"
+        (click)="cancelarEdicion()">
+
+        <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+        Cancelar
+      </ion-button>
+
+    </div>
+
+    <h2 class="titulo-lista">Mis actividades</h2>
+
+    <div *ngIf="tareas.length === 0" class="mensaje-vacio">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <p>Aún no tienes tareas registradas.</p>
+    </div>
+
+    <ion-card *ngFor="let tarea of tareas; let i = index" class="tarea-card">
+
+      <ion-card-content>
+
+        <h3>{{ tarea.titulo }}</h3>
+
+        <p>
+          <strong>Materia:</strong> {{ tarea.materiaNombre }}
+        </p>
+
+        <p>{{ tarea.descripcion || 'Sin descripción' }}</p>
+
+        <div class="fecha-tarea">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>Entrega: {{ tarea.fechaEntrega }}</span>
+        </div>
+
+        <p class="estado-tarea">
+          Estado: {{ tarea.estado }}
+        </p>
+
+        <div class="acciones">
+
+          <ion-button
+            size="small"
+            fill="outline"
+            (click)="cambiarEstado(i)">
+
+            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+            {{ tarea.estado === 'Pendiente' ? 'Terminar' : 'Reabrir' }}
+
+          </ion-button>
+
+          <ion-button
+            size="small"
+            fill="outline"
+            color="primary"
+            (click)="iniciarEdicion(tarea)">
+
+            <ion-icon name="create-outline"></ion-icon>
+            Editar
+
+          </ion-button>
+
+          <ion-button
+            size="small"
+            fill="clear"
+            color="danger"
+            (click)="eliminarTarea(i)">
+
+            <ion-icon name="trash-outline"></ion-icon>
+
+          </ion-button>
+
+        </div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      shape="round"
+      routerLink="/dashboard">
+
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Volver al inicio
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

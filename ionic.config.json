@@ -1,0 +1,7 @@
+{
+  "name": "studytec-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
